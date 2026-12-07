@@ -67,6 +67,7 @@
         <defaultLiveTemplates file="/liveTemplates/Just.xml"/>
         <!--suppress PluginXmlValidity -->
         <lang.directNavigationProvider implementation="org.mvnsearch.plugins.just.lang.navigation.RecipeRefNavigation"/>
+        <lang.directNavigationProvider implementation="org.mvnsearch.plugins.just.lang.navigation.VariableRefNavigation"/>
         <lang.directNavigationProvider
                 implementation="org.mvnsearch.plugins.just.lang.navigation.ModeNameAndPathRefNavigation"/>
         <runAnything.executionProvider implementation="org.mvnsearch.plugins.just.lang.run.JustRunAnythingProvider"/>
