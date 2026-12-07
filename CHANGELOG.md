@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+## 0.6.60 - 2026-12-07
+
+### Added
+
+- Highlight variable name as param value
+- Add navigation support for variable name as param value
+
 ## 0.6.59 - 2026-11-18
 
 ### Fixed
@@ -26,7 +33,7 @@
 
 ## 0.6.56 - 2026-10-29
 
-### Added 
+### Added
 
 - Add `eager` keyword: `eager name := "xxxx"`
 
@@ -95,7 +102,7 @@
 
 ### Added
 
-- Add Justfile tool Window support: load Justfiles into task tree, and support Markdown files(README.md, AGENTS.md,
+- Add Justfile tool Window support: load Justfiles into task tree, and support Markdown files (README.md, AGENTS.md,
   CLAUDE.md).
 - Fix `[arg('bar', long)]`
 
@@ -201,14 +208,14 @@ foo:
 ### Added
 
 - Add `unexport` statement support
-- [Parenthesized expressions(multiple lines)](https://just.systems/man/en/multi-line-constructs.html#outside-recipe-bodies)
+- [Parenthesized expressions (multiple lines)](https://just.systems/man/en/multi-line-constructs.html#outside-recipe-bodies)
   support
 
 ## 0.6.32 - 2025-12-16
 
 ### Added
 
-- Add `PROJECT_DIR` env variable to project's base dir(IDE only): `echo ${PROJECT_DIR}` or
+- Add `PROJECT_DIR` env variable to project's base dir (IDE only): `echo ${PROJECT_DIR}` or
   `set working-directory :=  x'${PROJECT_DIR}'`
 
 ## 0.6.31 - 2025-12-11
