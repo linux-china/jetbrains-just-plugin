@@ -11,7 +11,7 @@ import org.mvnsearch.plugins.just.lang.psi.JustTypes
 
 
 class JustfileAnnotator : Annotator {
-
+    val variableNameRegex = Regex("([a-zA-Z_][a-zA-Z0-9_-]*)")
     override fun annotate(element: PsiElement, holder: AnnotationHolder) {
         when (element.elementType) {
 
@@ -23,13 +23,23 @@ class JustfileAnnotator : Annotator {
                 highLightVariablesInCodeBlock(element, holder)
             }
 
-            JustTypes.F_STRING , JustTypes.ATTRIBUTE_FUNCTION_PARAM_VALUE -> {  // high light variable
+            JustTypes.F_STRING, JustTypes.ATTRIBUTE_FUNCTION_PARAM_VALUE -> {  // high light variable
                 highLightVariablesInFormatString(element, holder)
             }
 
             JustTypes.X_STRING, JustTypes.X_RAW_STRING,
             JustTypes.X_INDENTED_STRING, JustTypes.X_INDENTED_RAW_STRING -> {  // high light variable
                 highLightEnvVariablesInXString(element, holder)
+            }
+
+            // highlight variable as param value
+            JustTypes.RECIPE_PARAM_VALUE -> {
+                val text = element.text
+                // match variable name
+                if (variableNameRegex.matches(text)) {
+                    holder.newSilentAnnotation(HighlightSeverity.INFORMATION).range(element.textRange)
+                        .textAttributes(DefaultLanguageHighlighterColors.STATIC_FIELD).create()
+                }
             }
         }
     }
