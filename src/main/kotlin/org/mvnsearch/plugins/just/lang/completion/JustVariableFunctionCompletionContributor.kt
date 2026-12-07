@@ -40,14 +40,14 @@ class JustVariableFunctionCompletionContributor : CompletionContributor() {
                 })
                 .withText(object : ElementPattern<String> {
                     override fun accepts(o: Any?): Boolean {
-                        return o is String && o.contains("'{{")
+                        return o is String && (o.contains("'{{") || o.contains("\"{{"))
                     }
 
                     override fun accepts(
                         o: Any?,
                         context: ProcessingContext?
                     ): Boolean {
-                        return o is String && o.contains("'{{")
+                        return o is String && (o.contains("'{{") || o.contains("\"{{"))
                     }
 
                     override fun getCondition(): ElementPatternCondition<String>? {
