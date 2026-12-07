@@ -111,7 +111,8 @@ class JustCodeBlockLanguageInjector : MultiHostInjector {
         if (firstWord in arrayOf("select", "update", "delete", "insert")) {
             return false
         }
-        if (trimmedCode.startsWith("#!/usr/bin/env sh")
+        if (trimmedCode.startsWith("#!/bin/sh")
+            || trimmedCode.startsWith("#!/usr/bin/env sh")
             || trimmedCode.startsWith("#!/usr/bin/env bash")
             || trimmedCode.startsWith("#!/usr/bin/env zsh")
             || trimmedCode.startsWith("#!/usr/bin/env fish")) {
