@@ -45,12 +45,31 @@ class JustFile(viewProvider: FileViewProvider?) : PsiFileBase(viewProvider!!, Ju
         return null
     }
 
+    fun findVariableElement(
+        variableName: String,
+        visited: MutableSet<VirtualFile> = mutableSetOf()
+    ): JustVariableStatement? {
+        // guard against circular imports
+        originalFile.virtualFile?.let {
+            if (!visited.add(it)) return null
+        }
+        val currentVariables = this.children
+            .filterIsInstance<JustVariableStatement>()
+            .firstOrNull {
+                it.variable.text == variableName
+            }
+        if (currentVariables != null) {
+            return currentVariables
+        }
+        return null
+    }
+
 
     fun findAllRecipes(): List<String> {
         return this.children
             .filterIsInstance<JustRecipeStatement>()
             .map {
-                it.recipeName.text.replace("@","")
+                it.recipeName.text.replace("@", "")
             }.toList()
     }
 
@@ -115,7 +134,7 @@ class JustFile(viewProvider: FileViewProvider?) : PsiFileBase(viewProvider!!, Ju
                 } else if (!(line.startsWith(" ") || line.startsWith("\t")) && line.contains(":")) { //recipe or variable
                     if (line.contains(":=")) { // variable or function
                         val variable = line.substring(0, line.indexOf(":=")).trim()
-                        if(variable.contains("(")) {
+                        if (variable.contains("(")) {
                             val functionName = variable.substring(0, variable.indexOf("(")).trim()
                             justfileMetadata.userDefinedFunctions.add(functionName)
                         } else {
@@ -227,7 +246,10 @@ class JustFile(viewProvider: FileViewProvider?) : PsiFileBase(viewProvider!!, Ju
     private fun resolvePath(parentDir: VirtualFile, path: String): VirtualFile? {
         val normalized = FileUtil.toSystemIndependentName(path)
         val absolutePath = when {
-            normalized == "~" || normalized.startsWith("~/") -> FileUtil.toSystemIndependentName(SystemProperties.getUserHome()) + normalized.substring(1)
+            normalized == "~" || normalized.startsWith("~/") -> FileUtil.toSystemIndependentName(SystemProperties.getUserHome()) + normalized.substring(
+                1
+            )
+
             FileUtil.isAbsolute(normalized) -> normalized
             else -> return parentDir.findFileByRelativePath(normalized)
         }
