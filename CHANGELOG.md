@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+## 0.6.61 - 2026-12-18
+
+### Added
+
+- Add `[dotenv(path=".env")]` attribute support
+
 ## 0.6.60 - 2026-12-07
 
 ### Added
