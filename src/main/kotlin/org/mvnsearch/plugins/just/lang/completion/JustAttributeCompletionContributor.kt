@@ -28,9 +28,13 @@ class JustAttributeCompletionContributor : CompletionContributor() {
                         }
                         // attributes taking a single quoted-string argument: insert `name("")` with caret inside the quotes
                         for (name in SINGLE_STRING_ATTRIBUTES) {
+                            var paramName = ""
+                            if (ATTRIBUTE_PARAM_MAP.contains(name)) {
+                                paramName = ATTRIBUTE_PARAM_MAP[name] + "="
+                            }
                             result.addElement(
                                 LookupElementBuilder.create(name)
-                                    .withTailText("(\"\")", true)
+                                    .withTailText("(${paramName}\"\")", true)
                                     .withInsertHandler(SINGLE_STRING_INSERT_HANDLER)
                             )
                         }
@@ -63,11 +67,21 @@ class JustAttributeCompletionContributor : CompletionContributor() {
             "metadata", "arg", "dotenv"
         )
 
+        /**
+         * attribute with params map
+         */
+        private val ATTRIBUTE_PARAM_MAP = mapOf("dotenv" to "path")
+
         /** Inserts `("")` after the attribute name and puts the caret between the quotes: `[doc("<caret>")]`. */
-        private val SINGLE_STRING_INSERT_HANDLER = InsertHandler<LookupElement> { context, _ ->
+        private val SINGLE_STRING_INSERT_HANDLER = InsertHandler<LookupElement> { context, item ->
+            val name = item.lookupString
+            var paramName = ""
+            if (ATTRIBUTE_PARAM_MAP.contains(name)) {
+                paramName = ATTRIBUTE_PARAM_MAP[name] + "="
+            }
             val offset = context.tailOffset
-            context.document.insertString(offset, "(\"\")")
-            context.editor.caretModel.moveToOffset(offset + 2)
+            context.document.insertString(offset, "(${paramName}\"\")")
+            context.editor.caretModel.moveToOffset(offset + 2 + paramName.length)
         }
 
         /** Inserts `("", "")` after `env` and puts the caret inside the first string: `[env("<caret>", "")]`. */
