@@ -59,7 +59,8 @@ class JustAttributeCompletionContributor : CompletionContributor() {
         )
 
         private val SINGLE_STRING_ATTRIBUTES = listOf(
-            "confirm", "group", "doc", "working-directory", "extension", "script", "metadata", "arg"
+            "confirm", "group", "doc", "working-directory", "extension", "script",
+            "metadata", "arg", "dotenv"
         )
 
         /** Inserts `("")` after the attribute name and puts the caret between the quotes: `[doc("<caret>")]`. */
